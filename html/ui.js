@@ -1,25 +1,26 @@
 var logo = document.getElementById("logo-container");
 var serverName = document.getElementById("name-container");
 var link = document.getElementById("link-container");
+var logoImage = document.getElementById("logo");
 var nameText = document.getElementById("name");
 var linkText = document.getElementById("link");
+var currentItem = 'none';
 
 window.addEventListener('message', (event) => {
   if (event.data.type === 'config') {
     nameText.innerHTML = event.data.nametext;
-    serverName.style.color = event.data.nameColor;
     linkText.innerHTML = event.data.linktext;
 
-    link.style.color = event.data.nameColor;
-    serverName.style.color = event.data.linkColor;
+    serverName.style.color = event.data.nameColor;
+    link.style.color = event.data.linkColor;
 
-    logo.style.opacity = 0;
-    serverName.style.opacity = 0;
-    link.style.opacity = 0;
-    
-    document.getElementById("logo").style.backgroundImage = "url(" + event.data.logoLink + ")";
+    logoImage.style.width = event.data.logoSize + "px";
+    logoImage.style.height = event.data.logoSize + "px";
+    logoImage.style.backgroundImage = 'url("' + event.data.logoLink + '")';
   }
-  else if (event.data.type === 'show') {
+  else if (event.data.type === 'show' && event.data.item !== currentItem) {
+    currentItem = event.data.item;
+
     logo.style.opacity = 0;
     serverName.style.opacity = 0;
     link.style.opacity = 0;
@@ -35,4 +36,3 @@ window.addEventListener('message', (event) => {
     }, 1000);
   }
 });
-

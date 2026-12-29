@@ -6,10 +6,11 @@ A watermark script.
 - Adjustable opacity for text and logo.
 - Ability to cycle through multiple watermarks.
 - Customizable cycle time and rest time.
+- Can stay on all the time, turn on only one item and set the rest time to 0.
 - Customizable text and link for text watermark.
-- Customizable logo link for logo watermark.
+- Use your own logo file or a link, and change its size.
 
-##Requirements
+## Requirements
 None
 
 ## Usage

@@ -1,5 +1,21 @@
 if Config.showWatermark then
     CreateThread(function()
+        local items = {}
+
+        if Config.logoEnabled then
+            items[#items + 1] = { name = 'logo', opacity = Config.logoOpacity }
+        end
+
+        if Config.nameEnabled then
+            items[#items + 1] = { name = 'name', opacity = Config.textOpacity }
+        end
+
+        if Config.linkEnabled then
+            items[#items + 1] = { name = 'link', opacity = Config.textOpacity }
+        end
+
+        if #items == 0 then return end
+
         Wait(1000)
         SendNuiMessage(json.encode {
             type = 'config',
@@ -7,49 +23,30 @@ if Config.showWatermark then
             linktext = Config.link,
             nameColor = Config.nameColor,
             linkColor = Config.linkColor,
-            logoLink = Config.logoLink
+            logoLink = Config.logoLink,
+            logoSize = Config.logoSize
         })
         Wait(2000)
         while true do
-            if Config.logoEnabled then
+            for _, item in ipairs(items) do
                 SendNuiMessage(json.encode {
                     type = 'show',
-                    item = 'logo',
-                    opacity = Config.logoOpacity
+                    item = item.name,
+                    opacity = item.opacity
                 })
 
                 Wait(Config.cycleTime * 1000)
                 Wait(1000)
             end
 
-            if Config.nameEnabled then
+            if Config.restTime > 0 then
                 SendNuiMessage(json.encode {
                     type = 'show',
-                    item = 'name',
-                    opacity = Config.textOpacity
+                    item = 'none'
                 })
 
-                Wait(Config.cycleTime * 1000)
-                Wait(1000)
+                Wait(Config.restTime * 1000)
             end
-
-            if Config.linkEnabled then
-                SendNuiMessage(json.encode {
-                    type = 'show',
-                    item = 'link',
-                    opacity = Config.textOpacity
-                })
-
-                Wait(Config.cycleTime * 1000)
-                Wait(1000)
-            end
-
-            SendNuiMessage(json.encode {
-                type = 'show',
-                item = 'none'
-            })
-
-            Wait(Config.restTime * 1000)
         end
     end)
 end

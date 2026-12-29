@@ -8,7 +8,7 @@ Config.logoOpacity = 60 -- percentage
 
 Config.cycleTime = 5 -- how much time to cyle through all
 
-Config.restTime = 5 -- time between cyles
+Config.restTime = 5 -- time between cyles, 0 for no break (a single item then always stays on)
 
 Config.nameEnabled = true
 
@@ -22,4 +22,6 @@ Config.linkColor = "#00ff66"
 
 Config.logoEnabled = true
 
-Config.logoLink = "https://cdn.discordapp.com/attachments/1088122552330764298/1089200905351614504/1.png"
+Config.logoLink = "logo.png" -- your logo file in the html folder, or a link to an image
+
+Config.logoSize = 40 -- pixels

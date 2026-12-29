@@ -16,4 +16,7 @@ files {
   'html/ui.js',
   'html/ui.css',
   'html/ui.html',
+  'html/*.png',
+  'html/*.jpg',
+  'html/*.webp',
 }
